@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shifted - Custom Caps & Bottles</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 1.8em;
+      letter-spacing: 1px;
+    }
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    nav a:hover {
+      color: #c9a646;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100vh;
+      padding: 0 8%;
+      background-image: url('https://static.vecteezy.com/system/resources/previews/014/302/734/original/luxury-abstract-banner-template-with-gold-blended-waves-on-black-background-with-copy-space-for-text-shiny-dynamic-light-stripes-futuristic-twisted-lines-design-in-dark-background-wallpaper-website-vector.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1), #000 90%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 45%;
+    }
+    .hero-content h2 {
+      font-size: 5em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .hero-content p {
+      font-size: 1.1em;
+      color: #d6d6ff;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    .btn {
+      padding: 14px 36px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #b1903b, #c9a646);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1em;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .btn:hover {
+      opacity: 0.85;
+      transform: scale(1.05);
+    }
+    section {
+      padding: 100px 20px;
+      text-align: center;
+      background-color: #000;
+    }
+    section h3 {
+      font-size: 2.5em;
+      margin-bottom: 50px;
+      color: #c9a646;
+      text-shadow: 0 0 20px rgba(201, 166, 70, 0.5);
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 50px;
+      justify-items: center;
+      margin: 0 10%;
+    }
+    .product {
+      background: rgba(17, 17, 17, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 25px rgba(201, 166, 70, 0.3);
+      transition: transform 0.8s ease, box-shadow 0.8s ease, opacity 1s ease;
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      filter: brightness(0.95) contrast(1.15);
+      mix-blend-mode: lighten;
+    }
+    .product h4 {
+      margin: 20px 0 10px;
+      font-size: 1.3em;
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 50px;
+      background: #080010;
+      color: #777;
+      font-size: 0.9em;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .popup-content {
+      background: #111;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(201,166,70,0.5);
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .popup-content input, .popup-content textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #1b1b1b;
+      color: #fff;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5em;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      cursor: pointer;
+    }
+    /* Animation trigger class */
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shifted</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#caps">Caps</a>
+      <a href="#bottles">Bottles</a>
+      <a onclick="openContact()">Contact</a>
+      <a onclick="openSignin()">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Welcome.</h2>
+      <p>Shifted brings you custom caps and smart bottles with a futuristic edge — personalize your world with design and innovation.</p>
+      <button class="btn" onclick="document.getElementById('caps').scrollIntoView({behavior:'smooth'});">Explore</button>
+    </div>
+  </section>
+
+  <section id="caps">
+    <h3>Caps Collection</h3>
+    <div class="products">
+      <div class="product">
+        <img src="https://i.pinimg.com/originals/8d/9b/f0/8d9bf0c44b44f8b8e1bdd628bd5265c8.jpg" alt="Black Cap">
+        <h4>Black Cap</h4>
+        <button class="btn" onclick="openForm('Black Cap')">Order</button>
+      </div>
+      <div class="product">
+        <img src="https://californiadistributing.com/wp-content/uploads/2021/01/s-l1600-20-1.jpg" alt="Navy Cap">
+        <h4>Navy Cap</h4>
+        <button class="btn" onclick="openForm('Navy Cap')">Order</button>
+      </div>
+      <div class="product">
+        <img src="https://m.media-amazon.com/images/I/81qgAlSxbBL._AC_UL960_QL65_.jpg" alt="Green Cap">
+        <h4>Green Cap</h4>
+        <button class="btn" onclick="openForm('Green Cap')">Order</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bottles">
+    <h3>Smart Bottles</h3>
+    <div class="products">
+      <div class="product">
+        <img src="https://static-01.daraz.pk/p/a57848c1bcc4473a04610d2aab929f3b.jpg" alt="Smart Bottle">
+        <h4>Smart Bottle</h4>
+        <button class="btn" onclick="openForm('Smart Bottle')">Order</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="popup" id="popupForm">
+    <button class="close-btn" onclick="closeForm()">&times;</button>
+    <div class="popup-content">
+      <h3>Preorder</h3>
+      <form action="mailto:joelol123123456@gmail.com" method="post" enctype="text/plain">
+        <input type="text" id="productName" name="Product" readonly placeholder="Product">
+        <input type="text" name="Name" placeholder="Your Name" required>
+        <input type="email" name="Email" placeholder="Your Email" required>
+        <textarea name="Design" placeholder="Describe your design or upload idea"></textarea>
+        <button class="btn" type="submit">Send Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="popup" id="contactForm">
+    <button class="close-btn" onclick="closeContact()">&times;</button>
+    <div class="popup-content">
+      <h3>Contact Us</h3>
+      <form action="mailto:joelol123123456@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="Name" placeholder="Your Name" required>
+        <input type="email" name="Email" placeholder="Your Email" required>
+        <textarea name="Message" placeholder="Your Message"></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="popup" id="signinForm">
+    <button class="close-btn" onclick="closeSignin()">&times;</button>
+    <div class="popup-content">
+      <h3>Sign In</h3>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button class="btn">Login</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Shifted. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openForm(product) {
+      document.getElementById('productName').value = product;
+      document.getElementById('popupForm').style.display = 'flex';
+    }
+    function closeForm() {
+      document.getElementById('popupForm').style.display = 'none';
+    }
+    function openContact() {
+      document.getElementById('contactForm').style.display = 'flex';
+    }
+    function closeContact() {
+      document.getElementById('contactForm').style.display = 'none';
+    }
+    function openSignin() {
+      document.getElementById('signinForm').style.display = 'flex';
+    }
+    function closeSignin() {
+      document.getElementById('signinForm').style.display = 'none';
+    }
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.product').forEach(product => {
+      observer.observe(product);
+    });
+  </script>
+</body>
+</html>
